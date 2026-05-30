@@ -99,7 +99,7 @@
                                         <svg class="w-5 h-5 text-slate-400 group-focus-within:text-orange-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                                     </div>
                                     <input id="inspectEmailPrefix" type="text" class="w-full rounded-l-2xl border border-r-0 border-slate-200 pl-11 py-3.5 text-sm font-bold text-slate-900 focus:border-[#ea6e00] outline-none transition-all" placeholder="Ketik nama user..." autocomplete="off" />
-                                    <div class="bg-slate-50 border border-l-0 border-slate-200 rounded-r-2xl px-5 flex items-center text-sm font-extrabold text-slate-400 shrink-0">@sonten.web.id</div>
+                                    <div class="bg-slate-50 border border-l-0 border-slate-200 rounded-r-2xl px-5 flex items-center text-sm font-extrabold text-slate-400 shrink-0">@warungmezur.web.id</div>
                                 </div>
                             </div>
                         </div>
@@ -165,7 +165,7 @@
                                 </div>
                                 <div class="flex shadow-sm rounded-2xl group focus-within:ring-4 focus-within:ring-orange-500/20 transition-all">
                                     <input id="newEmailPrefix" type="text" class="w-full rounded-l-2xl border border-r-0 border-slate-200 px-5 py-4 text-sm font-bold text-slate-900 focus:border-[#ea6e00] outline-none transition-all bg-slate-50/50 focus:bg-white" placeholder="namauser" autocomplete="off" />
-                                    <div class="bg-slate-100 border border-l-0 border-slate-200 rounded-r-2xl px-5 flex items-center text-sm font-extrabold text-slate-400 shrink-0">@sonten.web.id</div>
+                                    <div class="bg-slate-100 border border-l-0 border-slate-200 rounded-r-2xl px-5 flex items-center text-sm font-extrabold text-slate-400 shrink-0">@warungmezur.web.id</div>
                                 </div>
                             </div>
                             <!-- Input Password -->
@@ -260,7 +260,7 @@
     </div>
 
     <script>
-        const API_BASE = "https://api.sonten.web.id";
+        const API_BASE = "https://api.warungmezur.workers.dev";
 
         // --- TIME AGO HELPER ---
         function timeAgo(dateString) {
@@ -608,7 +608,7 @@
                 msgEl.className = "text-sm text-center font-bold py-2 text-rose-500";
                 return;
             }
-            const email = emailPrefix + "@sonten.web.id";
+            const email = emailPrefix + "@warungmezur.web.id";
             setLoading(true);
             try {
                 const res = await fetch(API_BASE + "/api/admin/create-user", {
@@ -684,7 +684,7 @@
             const prefix = document.getElementById("inspectEmailPrefix").value.trim().toLowerCase();
             const listEl = document.getElementById("inspectList");
             if (!prefix) return;
-            const email = prefix + "@sonten.web.id";
+            const email = prefix + "@warungmezur.web.id";
             try {
                 const res = await fetch(API_BASE + "/api/admin/messages?email=" + encodeURIComponent(email), { headers: authHeaders() });
                 const data = await res.json();
