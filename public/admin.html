@@ -8,13 +8,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; }
-        
+
         /* Scrollbar Transparan */
         .custom-scrollbar::-webkit-scrollbar { width: 4px; height: 4px; }
         .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
         .custom-scrollbar::-webkit-scrollbar-thumb { background: transparent; border-radius: 10px; }
         .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: transparent; }
-        
+
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(5px); }
             to { opacity: 1; transform: translateY(0); }
@@ -251,6 +251,33 @@
         </div>
     </div>
 
+    <!-- CONFIRM DIALOG (pengganti confirm() bawaan browser) -->
+    <div id="confirmDialog" class="fixed inset-0 z-[80] hidden items-center justify-center p-4">
+        <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onclick="closeConfirmDialog(false)"></div>
+        <div class="relative w-full max-w-sm bg-white rounded-[1.5rem] shadow-2xl p-6 modal-animate">
+            <h3 id="confirmTitle" class="text-base font-extrabold text-slate-900 mb-2">Konfirmasi</h3>
+            <p id="confirmMessage" class="text-sm font-medium text-slate-500 leading-relaxed mb-6"></p>
+            <div class="flex justify-end gap-3">
+                <button type="button" onclick="closeConfirmDialog(false)" class="px-5 py-3 bg-slate-100 text-slate-700 rounded-xl font-bold hover:bg-slate-200 transition-colors text-sm">Batal</button>
+                <button type="button" id="confirmOkBtn" onclick="closeConfirmDialog(true)" class="px-5 py-3 bg-rose-600 text-white rounded-xl font-bold hover:bg-rose-700 transition-colors text-sm">Ya, Lanjutkan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROMPT DIALOG (pengganti prompt() bawaan browser, untuk reset password) -->
+    <div id="promptDialog" class="fixed inset-0 z-[80] hidden items-center justify-center p-4">
+        <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onclick="closePromptDialog(null)"></div>
+        <div class="relative w-full max-w-sm bg-white rounded-[1.5rem] shadow-2xl p-6 modal-animate">
+            <h3 id="promptTitle" class="text-base font-extrabold text-slate-900 mb-2">Reset Password</h3>
+            <p id="promptMessage" class="text-sm font-medium text-slate-500 leading-relaxed mb-4"></p>
+            <input id="promptInput" type="text" class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm font-bold text-slate-900 focus:ring-4 focus:ring-orange-500/20 focus:border-[#ea6e00] outline-none transition-all mb-6" placeholder="Kata sandi baru" autocomplete="off" />
+            <div class="flex justify-end gap-3">
+                <button type="button" onclick="closePromptDialog(null)" class="px-5 py-3 bg-slate-100 text-slate-700 rounded-xl font-bold hover:bg-slate-200 transition-colors text-sm">Batal</button>
+                <button type="button" onclick="submitPromptDialog()" class="px-5 py-3 bg-[#ea6e00] text-white rounded-xl font-bold hover:bg-orange-700 transition-colors text-sm">Simpan</button>
+            </div>
+        </div>
+    </div>
+
     <!-- UI Loading Overlay -->
     <div id="loadingOverlay" class="fixed inset-0 bg-slate-900/30 backdrop-blur-[2px] z-[100] flex items-center justify-center hidden transition-opacity">
         <div class="bg-white p-8 rounded-[2rem] shadow-2xl flex flex-col items-center animate-fade-in">
@@ -266,23 +293,24 @@
         function timeAgo(dateString) {
             if (!dateString) return "-";
             const date = new Date(dateString);
+            if (isNaN(date.getTime())) return dateString;
             const now = new Date();
             const seconds = Math.floor((now - date) / 1000);
 
             if (seconds < 60) return "Baru saja";
-            
+
             const minutes = Math.floor(seconds / 60);
             if (minutes < 60) return `${minutes} menit yang lalu`;
-            
+
             const hours = Math.floor(minutes / 60);
             if (hours < 24) return `${hours} jam yang lalu`;
-            
+
             const days = Math.floor(hours / 24);
             if (days < 30) return `${days} hari yang lalu`;
-            
+
             const months = Math.floor(days / 30);
             if (months < 12) return `${months} bulan yang lalu`;
-            
+
             const years = Math.floor(months / 12);
             return `${years} tahun yang lalu`;
         }
@@ -319,15 +347,62 @@
             }, 2000);
         }
 
+        // --- IN-PAGE CONFIRM / PROMPT DIALOGS (confirm()/prompt()/alert() tidak jalan di iframe sandbox) ---
+        let confirmCallback = null;
+        function showConfirmDialog(message, onOk, okLabel) {
+            document.getElementById('confirmMessage').textContent = message;
+            if (okLabel) document.getElementById('confirmOkBtn').textContent = okLabel;
+            confirmCallback = (typeof onOk === 'function') ? onOk : null;
+            const dlg = document.getElementById('confirmDialog');
+            dlg.classList.remove('hidden');
+            dlg.classList.add('flex');
+        }
+        function closeConfirmDialog(confirmed) {
+            const dlg = document.getElementById('confirmDialog');
+            dlg.classList.add('hidden');
+            dlg.classList.remove('flex');
+            const cb = confirmCallback;
+            confirmCallback = null;
+            if (confirmed && cb) cb();
+        }
+
+        let promptCallback = null;
+        function showPromptDialog(message, onSubmit) {
+            document.getElementById('promptMessage').textContent = message;
+            const input = document.getElementById('promptInput');
+            input.value = '';
+            promptCallback = (typeof onSubmit === 'function') ? onSubmit : null;
+            const dlg = document.getElementById('promptDialog');
+            dlg.classList.remove('hidden');
+            dlg.classList.add('flex');
+            setTimeout(() => { try { input.focus(); } catch (e) {} }, 50);
+        }
+        function submitPromptDialog() {
+            const value = document.getElementById('promptInput').value;
+            closePromptDialog(value);
+        }
+        function closePromptDialog(value) {
+            const dlg = document.getElementById('promptDialog');
+            dlg.classList.add('hidden');
+            dlg.classList.remove('flex');
+            const cb = promptCallback;
+            promptCallback = null;
+            if (cb) cb(value);
+        }
+        document.getElementById('promptInput').addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') { e.preventDefault(); submitPromptDialog(); }
+            if (e.key === 'Escape') { e.preventDefault(); closePromptDialog(null); }
+        });
+
         // --- GENERATE FUNCTIONS (Indonesian Names) ---
         function generateRandomPrefix() {
             const indonesianNames = [
-                'budi', 'ani', 'siti', 'joko', 'dewi', 'rudi', 'sari', 'agus', 'putri', 'eka', 
+                'budi', 'ani', 'siti', 'joko', 'dewi', 'rudi', 'sari', 'agus', 'putri', 'eka',
                 'bambang', 'dian', 'ari', 'maya', 'surya', 'indah', 'bayu', 'nina', 'iman', 'lia',
                 'rizky', 'ayu', 'deni', 'mega', 'fajar', 'tika', 'heri', 'wanti', 'adi', 'ratna'
             ];
             const randomName = indonesianNames[Math.floor(Math.random() * indonesianNames.length)];
-            const randomDigits = Math.floor(Math.random() * 90 + 10); 
+            const randomDigits = Math.floor(Math.random() * 90 + 10);
             document.getElementById('newEmailPrefix').value = randomName + randomDigits;
         }
 
@@ -383,7 +458,7 @@
                 safeRedirect("./index.html");
             } else {
                 auth = JSON.parse(storedAuth);
-                if (auth.role !== "admin") safeRedirect("./user.html"); 
+                if (auth.role !== "admin") safeRedirect("./user.html");
             }
         } catch (error) {
             localStorage.removeItem("auth_user");
@@ -424,44 +499,257 @@
             }
         }
 
-        // --- MAIL PARSER ---
-        function decodeQuotedPrintable(input) {
-            let str = input.replace(/=\r?\n/g, ''); 
-            str = str.replace(/=([a-fA-F0-9]{2})/g, function(match, hex) {
-                return String.fromCharCode(parseInt(hex, 16));
-            });
-            try { return decodeURIComponent(escape(str)); } catch(e) { return str; }
+        // ============================================================
+        // MAIL PARSER — parser MIME beneran per-bagian (rekursif).
+        // Parser lama cuma mencari "<html" mentah di raw MIME, jadi
+        // bagian HTML yang ter-encode base64 / quoted-printable (paling
+        // umum dari Gmail / form kontak) tidak pernah terdeteksi dan
+        // inbox cuma menampilkan sampah boundary / base64.
+        // ============================================================
+
+        function normalizeCharset(cs) {
+            if (!cs) return 'utf-8';
+            cs = String(cs).toLowerCase().trim().replace(/^"|"$/g, '');
+            if (cs === 'utf8' || cs === 'us-ascii' || cs === 'ascii') return 'utf-8';
+            if (cs === 'latin1' || cs === 'iso8859-1' || cs === 'iso88591') return 'iso-8859-1';
+            return cs;
         }
 
-        function parseEmail(raw) {
-            if (!raw) return { type: 'text', content: '', raw: '' };
-            let content = raw;
-            let isHtml = false;
-            let isQP = /Content-Transfer-Encoding:\s*quoted-printable/i.test(raw);
-            let isBase64 = /Content-Transfer-Encoding:\s*base64/i.test(raw);
-            let htmlStartIndex = raw.search(/<!doctype\s+html/i);
-            if (htmlStartIndex === -1) htmlStartIndex = raw.search(/<html/i);
-            if (htmlStartIndex !== -1) {
-                isHtml = true;
-                let bodyPart = raw.substring(htmlStartIndex);
-                let htmlEndIndex = bodyPart.search(/<\/html>/i);
-                if (htmlEndIndex !== -1) bodyPart = bodyPart.substring(0, htmlEndIndex + 7);
-                if (isQP) { bodyPart = decodeQuotedPrintable(bodyPart); } 
-                else if (isBase64) {
-                    try { bodyPart = decodeURIComponent(escape(atob(bodyPart.replace(/\s/g, '')))); } 
-                    catch(e) { try { bodyPart = atob(bodyPart.replace(/\s/g, '')); } catch(e2) {} }
-                }
-                content = bodyPart;
-            } else {
-                let parts = raw.split(/\r?\n\r?\n/);
-                if (parts.length > 1) {
-                    let bodyPart = parts.slice(1).join('\n\n').trim();
-                    if (isQP) bodyPart = decodeQuotedPrintable(bodyPart);
-                    else if (isBase64) try { bodyPart = atob(bodyPart.replace(/\s/g, '')); } catch(e) {}
-                    content = bodyPart;
+        function bytesToString(bytes, charset) {
+            try {
+                return new TextDecoder(normalizeCharset(charset)).decode(bytes);
+            } catch (e) {
+                try { return new TextDecoder('utf-8').decode(bytes); }
+                catch (e2) {
+                    let s = '';
+                    for (let i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+                    return s;
                 }
             }
-            return { type: isHtml ? 'html' : 'text', content: content, raw: raw };
+        }
+
+        function base64ToBytes(input) {
+            const clean = String(input || '').replace(/[^A-Za-z0-9+/=]/g, '');
+            if (!clean) return new Uint8Array(0);
+            let padded = clean;
+            while (padded.length % 4 !== 0) padded += '=';
+            let bin;
+            try { bin = atob(padded); } catch (e) { return new Uint8Array(0); }
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i) & 0xff;
+            return bytes;
+        }
+
+        // Quoted-printable -> byte array (byte-aware, BUKAN escape()/decodeURIComponent).
+        // headerMode=true untuk encoded-word header: '_' berarti spasi.
+        function quotedPrintableToBytes(input, headerMode) {
+            let str = String(input || '').replace(/=\r?\n/g, '').replace(/=\n/g, '');
+            if (headerMode) str = str.replace(/_/g, ' ');
+            const bytes = [];
+            for (let i = 0; i < str.length; i++) {
+                const ch = str.charAt(i);
+                if (ch === '=' && i + 2 < str.length + 0 && /^[0-9A-Fa-f]{2}$/.test(str.substr(i + 1, 2))) {
+                    bytes.push(parseInt(str.substr(i + 1, 2), 16));
+                    i += 2;
+                } else {
+                    bytes.push(str.charCodeAt(i) & 0xff);
+                }
+            }
+            return new Uint8Array(bytes);
+        }
+
+        // Decode Content-Transfer-Encoding satu bagian, sesuai charset bagian itu.
+        function decodeTransferBody(body, encoding, charset) {
+            const enc = String(encoding || '').toLowerCase().trim();
+            if (enc === 'base64') return bytesToString(base64ToBytes(body), charset);
+            if (enc === 'quoted-printable') return bytesToString(quotedPrintableToBytes(body, false), charset);
+            // 7bit / 8bit / binary / tanpa header: string dari JSON sudah unicode, pakai apa adanya.
+            return String(body || '');
+        }
+
+        // Decode encoded-word RFC 2047 pada header (subjek): =?UTF-8?B?...?= / =?UTF-8?Q?...?=
+        function decodeEncodedWords(value) {
+            if (!value) return '';
+            let str = String(value);
+            // Spasi antar encoded-word yang berurutan tidak berarti (RFC 2047).
+            str = str.replace(/(\?=)[ \t]+(=\?)/g, '$1$2');
+            return str.replace(/=\?([^?\s]+)\?([bBqQ])\?([^?]*)\?=/g, function (m, charset, enc, text) {
+                let bytes;
+                if (enc.toUpperCase() === 'B') bytes = base64ToBytes(text);
+                else bytes = quotedPrintableToBytes(text, true);
+                return bytesToString(bytes, charset);
+            });
+        }
+
+        function displaySubject(raw) {
+            const decoded = decodeEncodedWords(raw || '');
+            return decoded.trim() ? decoded : '(No Subject)';
+        }
+
+        function splitHeadAndBody(raw) {
+            const match = /\r?\n\r?\n/.exec(raw);
+            if (match) return { head: raw.slice(0, match.index), body: raw.slice(match.index + match[0].length) };
+            return { head: '', body: raw };
+        }
+
+        function parseHeaders(head) {
+            const headers = {};
+            if (!head) return headers;
+            const unfolded = head.replace(/\r?\n[ \t]+/g, ' ');
+            unfolded.split(/\r?\n/).forEach(function (line) {
+                const idx = line.indexOf(':');
+                if (idx <= 0) return;
+                const name = line.slice(0, idx).trim().toLowerCase();
+                const value = line.slice(idx + 1).trim();
+                if (!name) return;
+                headers[name] = headers[name] ? headers[name] + ', ' + value : value;
+            });
+            return headers;
+        }
+
+        // Pisahkan nilai utama + parameter (charset, boundary, filename) dari header
+        // seperti Content-Type / Content-Disposition, menghormati tanda kutip.
+        function parseParameterizedHeader(value) {
+            const result = { main: '', params: {} };
+            if (!value) return result;
+            const segments = [];
+            let cur = '', inQuotes = false;
+            for (let i = 0; i < value.length; i++) {
+                const ch = value.charAt(i);
+                if (ch === '"') inQuotes = !inQuotes;
+                if (ch === ';' && !inQuotes) { segments.push(cur); cur = ''; }
+                else cur += ch;
+            }
+            segments.push(cur);
+            result.main = (segments[0] || '').trim().toLowerCase();
+            for (let i = 1; i < segments.length; i++) {
+                const eq = segments[i].indexOf('=');
+                if (eq === -1) continue;
+                const key = segments[i].slice(0, eq).trim().toLowerCase();
+                let val = segments[i].slice(eq + 1).trim().replace(/^"|"$/g, '');
+                if (key) result.params[key] = val;
+            }
+            return result;
+        }
+
+        function splitMultipart(body, boundary) {
+            const delim = '--' + boundary;
+            const segments = String(body || '').split(delim);
+            const parts = [];
+            for (let i = 1; i < segments.length; i++) {
+                let seg = segments[i];
+                if (seg.replace(/^\s+/, '').indexOf('--') === 0) break; // delimiter penutup --boundary--
+                seg = seg.replace(/^\r?\n/, '').replace(/\r?\n$/, '');
+                parts.push(seg);
+            }
+            return parts;
+        }
+
+        // Kumpulkan bagian daun (leaf) dari satu entitas MIME secara rekursif.
+        // Lampiran dilewati: Content-Disposition attachment, atau tipe
+        // image/ audio/ video/ application/.
+        function collectLeafParts(head, body, out) {
+            const headers = parseHeaders(head);
+            const ct = parseParameterizedHeader(headers['content-type'] || '');
+            const type = ct.main || 'text/plain';
+
+            if (type.indexOf('multipart/') === 0 && ct.params.boundary) {
+                const parts = splitMultipart(body, ct.params.boundary);
+                for (let i = 0; i < parts.length; i++) {
+                    const hb = splitHeadAndBody(parts[i]);
+                    collectLeafParts(hb.head, hb.body, out);
+                }
+                return;
+            }
+
+            const cd = parseParameterizedHeader(headers['content-disposition'] || '');
+            const isAttachment = cd.main === 'attachment' || !!cd.params.filename || !!ct.params.name;
+            if (isAttachment) return;
+            if (/^(image|audio|video|application)\//.test(type)) return;
+
+            const charset = ct.params.charset || 'utf-8';
+            const decoded = decodeTransferBody(body, headers['content-transfer-encoding'], charset);
+            out.push({ type: type, content: decoded });
+        }
+
+        function containsHtmlTags(str) {
+            if (!str) return false;
+            return /<!doctype\s+html/i.test(str) ||
+                /<\s*(html|head|body|div|table|thead|tbody|tr|td|th|p|span|a|img|h[1-6]|ul|ol|li|section|article|header|footer|center|font|strong|b|em|i|u|blockquote|pre|form|button|br|hr)\b[^>]*>/i.test(str);
+        }
+
+        function looksLikeMime(raw) {
+            if (!raw) return false;
+            if (!/\r?\n\r?\n/.test(raw)) return false;
+            return /(^|\n)(content-type|mime-version|content-transfer-encoding|content-disposition)\s*:/i.test(raw.slice(0, 4000));
+        }
+
+        // parseEmail(raw) -> { type: 'html'|'text', content, raw }
+        // Nama & bentuk return dipertahankan dari versi lama.
+        function parseEmail(raw) {
+            if (!raw) return { type: 'text', content: '', raw: '' };
+            raw = String(raw);
+
+            // Bukan MIME sama sekali (sudah HTML jadi / teks polos): render apa adanya.
+            if (!looksLikeMime(raw)) {
+                if (containsHtmlTags(raw)) return { type: 'html', content: raw, raw: raw };
+                return { type: 'text', content: raw, raw: raw };
+            }
+
+            const hb = splitHeadAndBody(raw);
+            const leaves = [];
+            try { collectLeafParts(hb.head, hb.body, leaves); } catch (e) { /* jatuh ke fallback di bawah */ }
+
+            let htmlPart = null, textPart = null;
+            for (let i = 0; i < leaves.length; i++) {
+                if (leaves[i].type === 'text/html' && !htmlPart) htmlPart = leaves[i];
+                if (leaves[i].type === 'text/plain' && !textPart) textPart = leaves[i];
+            }
+            // text/html diutamakan di atas text/plain.
+            if (htmlPart && htmlPart.content.trim()) return { type: 'html', content: htmlPart.content, raw: raw };
+            if (textPart) return { type: 'text', content: textPart.content, raw: raw };
+            if (leaves.length && leaves[0].content.trim()) return { type: 'text', content: leaves[0].content, raw: raw };
+
+            // Fallback: body mentah apa adanya.
+            if (containsHtmlTags(hb.body)) return { type: 'html', content: hb.body, raw: raw };
+            return { type: 'text', content: hb.body, raw: raw };
+        }
+
+        // Kalau server mengirim field terpisah (html_body / html / text_body),
+        // pakai langsung — jangan diparse sebagai MIME lagi.
+        function resolveMessageBody(data) {
+            const rawFallback = (data && typeof data.body_text === 'string') ? data.body_text : '';
+            if (data) {
+                if (typeof data.html_body === 'string' && data.html_body.trim()) {
+                    return { type: 'html', content: data.html_body, raw: rawFallback || data.html_body };
+                }
+                if (typeof data.html === 'string' && data.html.trim()) {
+                    return { type: 'html', content: data.html, raw: rawFallback || data.html };
+                }
+                if (typeof data.text_body === 'string' && data.text_body.trim() && !looksLikeMime(rawFallback)) {
+                    return { type: 'text', content: data.text_body, raw: rawFallback || data.text_body };
+                }
+                if (typeof data.text_body === 'string' && data.text_body.trim() && !rawFallback) {
+                    return { type: 'text', content: data.text_body, raw: data.text_body };
+                }
+            }
+            return parseEmail(rawFallback);
+        }
+
+        // Bungkus fragmen HTML (tanpa <html>) jadi dokumen lengkap untuk srcdoc iframe,
+        // dengan style dasar: img max-width 100%, font sama dengan aplikasi.
+        function wrapHtmlDocument(content) {
+            const html = String(content || '');
+            if (/<\s*html[\s>]/i.test(html)) return html;
+            return '<!DOCTYPE html><html><head><meta charset="utf-8">' +
+                '<meta name="viewport" content="width=device-width, initial-scale=1">' +
+                '<style>' +
+                'body{font-family:\'Plus Jakarta Sans\',Arial,Helvetica,sans-serif;color:#1e293b;font-size:14px;line-height:1.6;margin:0;padding:16px;word-wrap:break-word;overflow-wrap:break-word;}' +
+                'img{max-width:100%;height:auto;}' +
+                'table{max-width:100%;}' +
+                'a{color:#ea6e00;}' +
+                'pre{white-space:pre-wrap;}' +
+                '</style></head><body>' + html + '</body></html>';
         }
 
         let currentParsedEmail = null;
@@ -476,9 +764,22 @@
                 btnHtml.className = "px-4 py-2 rounded-xl bg-white text-[#ea6e00] shadow-sm transition-all";
                 btnRaw.className = "px-4 py-2 rounded-xl text-slate-500 hover:text-slate-700 transition-all bg-transparent";
                 const iframe = document.createElement('iframe');
-                iframe.className = "w-full min-h-[400px] border-0 bg-white flex-1 rounded-b-2xl";
-                iframe.sandbox = "allow-same-origin allow-popups"; 
-                iframe.srcdoc = currentParsedEmail.content;
+                iframe.className = "w-full border-0 bg-white flex-1 rounded-b-2xl";
+                iframe.style.minHeight = '400px';
+                iframe.sandbox = "allow-same-origin allow-popups";
+                iframe.onload = function () {
+                    try {
+                        const doc = iframe.contentDocument || (iframe.contentWindow && iframe.contentWindow.document);
+                        if (doc) {
+                            const h = Math.max(
+                                doc.documentElement ? doc.documentElement.scrollHeight : 0,
+                                doc.body ? doc.body.scrollHeight : 0
+                            );
+                            if (h > 0) iframe.style.height = Math.min(Math.max(h, 200), 2000) + 'px';
+                        }
+                    } catch (e) { /* biarkan tinggi default */ }
+                };
+                iframe.srcdoc = wrapHtmlDocument(currentParsedEmail.content);
                 container.appendChild(iframe);
             } else {
                 btnRaw.className = "px-4 py-2 rounded-xl bg-white text-[#ea6e00] shadow-sm transition-all";
@@ -513,8 +814,10 @@
                 const res = await fetch(API_BASE + "/api/admin/message/" + id, { headers: authHeaders() });
                 const data = await res.json();
                 if (!res.ok) throw new Error(data.error || "Gagal memuat detail pesan");
-                mSubj.textContent = escapeHtml(data.subject || "(No Subject)");
-                
+                // textContent diisi subjek MENTAH yang sudah di-decode (tanpa escapeHtml,
+                // supaya tidak tampil dobel-escape seperti &amp;).
+                mSubj.textContent = displaySubject(data.subject);
+
                 mMeta.innerHTML = `
                     <div class="flex items-center gap-3">
                         <div class="w-10 h-10 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center font-bold text-sm shrink-0">
@@ -530,26 +833,33 @@
                         ${timeAgo(data.received_at)}
                     </div>
                 `;
-                currentParsedEmail = parseEmail(data.body_text);
+                currentParsedEmail = resolveMessageBody(data);
                 if (currentParsedEmail.type === 'html') {
                     mControls.classList.remove('hidden');
                     toggleViewMode('html');
                 } else {
                     mControls.classList.add('hidden');
-                    mBodyContainer.innerHTML = `<pre class="whitespace-pre-wrap font-sans text-slate-700 leading-relaxed text-sm p-6 overflow-x-auto m-0 bg-slate-50">${escapeHtml(currentParsedEmail.content)}</pre>`;
+                    mBodyContainer.innerHTML = '';
+                    const pre = document.createElement('pre');
+                    pre.className = "whitespace-pre-wrap font-sans text-slate-700 leading-relaxed text-sm p-6 overflow-x-auto m-0 bg-slate-50";
+                    pre.textContent = currentParsedEmail.content;
+                    mBodyContainer.appendChild(pre);
                 }
-                mDelBtn.onclick = async () => {
-                    if (!confirm("Hapus pesan ini secara permanen?")) return;
-                    setLoading(true);
-                    try {
-                        const res = await fetch(API_BASE + "/api/admin/message/" + id, { method: "DELETE", headers: authHeaders() });
-                        if (res.ok) { closeMessageModal(); loadUserMessages(); } else { alert("Gagal menghapus pesan"); }
-                    } catch (e) { alert("Error saat menghapus"); }
-                    finally { setLoading(false); }
+                mDelBtn.onclick = function () {
+                    showConfirmDialog("Hapus pesan ini secara permanen?", async function () {
+                        setLoading(true);
+                        try {
+                            const delRes = await fetch(API_BASE + "/api/admin/message/" + id, { method: "DELETE", headers: authHeaders() });
+                            if (delRes.ok) { showToast("Pesan berhasil dihapus"); closeMessageModal(); loadUserMessages(); }
+                            else { showToast("Gagal menghapus pesan"); }
+                        } catch (e) { showToast("Error saat menghapus pesan"); }
+                        finally { setLoading(false); }
+                    }, "Hapus Pesan");
                 };
             } catch (err) {
                 mSubj.textContent = "Error";
                 mBodyContainer.innerHTML = `<div class="flex-1 flex flex-col items-center justify-center text-rose-500 py-10"><p class="font-bold">${escapeHtml(err.message)}</p></div>`;
+                mMeta.innerHTML = ``;
             }
         }
 
@@ -573,22 +883,22 @@
                         <tr class="hover:bg-slate-50 transition-colors group">
                             <td class="px-6 py-4 font-bold text-slate-900 truncate max-w-[150px] sm:max-w-none">${escapeHtml(u.email)}</td>
                             <td class="px-6 py-4"><span class="px-3 py-1.5 ${roleColor} rounded-lg text-[10px] font-extrabold uppercase tracking-wider">${escapeHtml(u.role)}</span></td>
-                            <td class="px-6 py-4"><span class="px-3 py-1.5 rounded-lg text-[10px] font-extrabold uppercase border ${statusColor}">${u.status}</span></td>
+                            <td class="px-6 py-4"><span class="px-3 py-1.5 rounded-lg text-[10px] font-extrabold uppercase border ${statusColor}">${escapeHtml(u.status)}</span></td>
                             <td class="px-6 py-4 text-right">
                                 <div class="flex items-center justify-end gap-2">
-                                    <button onclick="copyToClipboard('${u.email}')" class="p-2 bg-white border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-600 rounded-xl transition-all shadow-sm" title="Salin Email">
+                                    <button onclick="copyToClipboard('${escapeHtml(u.email)}')" class="p-2 bg-white border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-600 rounded-xl transition-all shadow-sm" title="Salin Email">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
                                     </button>
-                                    <button onclick="prefillInspect('${u.email}')" class="p-2 bg-white border border-slate-200 hover:border-orange-300 hover:bg-orange-50 text-[#ea6e00] rounded-xl transition-all shadow-sm" title="Inspeksi Inbox">
+                                    <button onclick="prefillInspect('${escapeHtml(u.email)}')" class="p-2 bg-white border border-slate-200 hover:border-orange-300 hover:bg-orange-50 text-[#ea6e00] rounded-xl transition-all shadow-sm" title="Inspeksi Inbox">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
                                     </button>
-                                    <button onclick="resetPassword('${u.email}')" class="p-2 bg-white border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-600 rounded-xl transition-all shadow-sm" title="Reset Password">
+                                    <button onclick="resetPassword('${escapeHtml(u.email)}')" class="p-2 bg-white border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-600 rounded-xl transition-all shadow-sm" title="Reset Password">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path></svg>
                                     </button>
-                                    <button onclick="toggleStatus('${u.email}', '${toggleTarget}')" class="p-2 bg-white border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-600 rounded-xl transition-all shadow-sm" title="Bekukan/Aktifkan">
+                                    <button onclick="toggleStatus('${escapeHtml(u.email)}', '${toggleTarget}')" class="p-2 bg-white border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-600 rounded-xl transition-all shadow-sm" title="Bekukan/Aktifkan">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"></path></svg>
                                     </button>
-                                    <button onclick="deleteUser('${u.email}')" class="p-2 bg-white border border-slate-200 hover:border-rose-300 hover:bg-rose-50 text-rose-600 rounded-xl transition-all shadow-sm" title="Hapus User">
+                                    <button onclick="deleteUser('${escapeHtml(u.email)}')" class="p-2 bg-white border border-slate-200 hover:border-rose-300 hover:bg-rose-50 text-rose-600 rounded-xl transition-all shadow-sm" title="Hapus User">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
                                     </button>
                                 </div>
@@ -627,17 +937,19 @@
             } finally { setLoading(false); }
         }
 
-        async function resetPassword(email) {
-            const newPassword = prompt("Masukkan sandi baru untuk " + email);
-            if (!newPassword) return;
-            setLoading(true);
-            try {
-                const res = await fetch(API_BASE + "/api/admin/reset-password", {
-                    method: "POST", headers: authHeaders(), body: JSON.stringify({ email, newPassword })
-                });
-                if (res.ok) alert("Password berhasil diperbarui!");
-            } catch (err) { alert("Gagal memperbarui password"); }
-            finally { setLoading(false); }
+        function resetPassword(email) {
+            showPromptDialog("Masukkan sandi baru untuk " + email, async function (newPassword) {
+                if (!newPassword) return;
+                setLoading(true);
+                try {
+                    const res = await fetch(API_BASE + "/api/admin/reset-password", {
+                        method: "POST", headers: authHeaders(), body: JSON.stringify({ email, newPassword })
+                    });
+                    if (res.ok) showToast("Password berhasil diperbarui!");
+                    else showToast("Gagal memperbarui password");
+                } catch (err) { showToast("Gagal memperbarui password"); }
+                finally { setLoading(false); }
+            });
         }
 
         async function toggleStatus(email, status) {
@@ -647,20 +959,22 @@
                     method: "POST", headers: authHeaders(), body: JSON.stringify({ email, status })
                 });
                 loadUsers();
-            } catch (err) { alert("Gagal mengubah status"); }
+            } catch (err) { showToast("Gagal mengubah status"); }
             finally { setLoading(false); }
         }
 
-        async function deleteUser(email) {
-            if (!confirm(`Hapus permanen akun ${email}?`)) return;
-            setLoading(true);
-            try {
-                await fetch(API_BASE + "/api/admin/delete-user", {
-                    method: "POST", headers: authHeaders(), body: JSON.stringify({ email })
-                });
-                loadUsers();
-            } catch (err) { alert("Gagal menghapus user"); }
-            finally { setLoading(false); }
+        function deleteUser(email) {
+            showConfirmDialog("Hapus permanen akun " + email + "?", async function () {
+                setLoading(true);
+                try {
+                    await fetch(API_BASE + "/api/admin/delete-user", {
+                        method: "POST", headers: authHeaders(), body: JSON.stringify({ email })
+                    });
+                    showToast("User berhasil dihapus");
+                    loadUsers();
+                } catch (err) { showToast("Gagal menghapus user"); }
+                finally { setLoading(false); }
+            }, "Hapus User");
         }
 
         let searchTimer;
@@ -690,13 +1004,13 @@
                 const data = await res.json();
                 const messages = data.messages || [];
                 if (!messages.length) {
-                    listEl.innerHTML = `<div class="col-span-full text-center py-16 text-slate-400 italic">Inbox kosong untuk ${email}.</div>`;
+                    listEl.innerHTML = `<div class="col-span-full text-center py-16 text-slate-400 italic">Inbox kosong untuk ${escapeHtml(email)}.</div>`;
                     return;
                 }
-                
+
                 listEl.innerHTML = messages.map(m => `
                     <div class="bg-white border border-slate-200 p-4 rounded-2xl hover:border-orange-400 hover:shadow-md cursor-pointer transition-all group" onclick="openModalAndFetchData('${m.id}')">
-                        <div class="font-extrabold text-slate-900 text-sm group-hover:text-orange-600 line-clamp-1">${escapeHtml(m.subject || "No Subject")}</div>
+                        <div class="font-extrabold text-slate-900 text-sm group-hover:text-orange-600 line-clamp-1">${escapeHtml(displaySubject(m.subject))}</div>
                         <div class="mt-2 flex justify-between items-center text-[10px]">
                             <span class="text-slate-500 font-medium">${escapeHtml(m.from_email)}</span>
                             <span class="text-slate-400 font-bold bg-slate-50 px-2 py-1 rounded-lg">${timeAgo(m.received_at)}</span>
