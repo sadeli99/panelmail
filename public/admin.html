@@ -5,9 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>Admin Dashboard - SonMail</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; }
+        body { font-family: 'Google Sans', 'Inter', system-ui, -apple-system, sans-serif; background-color: #FFFFFF; color: #000000; }
+        h1, h2, h3, .headline { font-family: 'Manrope', 'Inter', sans-serif; font-weight: 800; letter-spacing: -0.03em; color: #000000; }
+        button, input, select, textarea { font-family: inherit; }
+        .font-mono, pre, code { font-family: 'Geist Mono', ui-monospace, SFMono-Regular, monospace !important; }
+        a { color: #2563EB; }
+        :focus-visible { outline: 2px solid #2563EB; outline-offset: 2px; }
 
         /* Scrollbar Transparan */
         .custom-scrollbar::-webkit-scrollbar { width: 4px; height: 4px; }
@@ -24,45 +29,45 @@
         .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
 
         /* Custom Color Overrides */
-        .text-brand { color: #ea6e00; }
-        .bg-brand { background-color: #ea6e00; }
-        .bg-brand-light { background-color: rgba(234, 110, 0, 0.1); }
-        .border-brand { border-color: #ea6e00; }
-        .focus-ring-brand:focus { --tw-ring-color: rgba(234, 110, 0, 0.2); border-color: #ea6e00; }
+        .text-brand { color: #000000; }
+        .bg-brand { background-color: #000000; }
+        .bg-brand-light { background-color: #F8F8F9; }
+        .border-brand { border-color: #E9E8EA; }
+        .focus-ring-brand:focus { --tw-ring-color: rgba(37, 99, 235, 0.2); border-color: #2563EB; }
     </style>
 </head>
-<body class="text-slate-900 selection:bg-orange-100 selection:text-orange-900 overflow-hidden">
+<body class="text-black selection:bg-[#F3F3F4] selection:text-black overflow-hidden">
     <div class="flex h-screen w-full">
         <!-- SIDEBAR (DESKTOP) -->
-        <aside class="hidden md:flex w-72 flex-col bg-white border-r border-slate-200 shadow-sm z-20">
-            <div class="h-20 flex items-center px-8 border-b border-slate-100 shrink-0">
+        <aside class="hidden md:flex w-72 flex-col bg-white border-r border-[#E9E8EA] z-20">
+            <div class="h-20 flex items-center px-8 border-b border-[#E9E8EA] shrink-0">
                 <!-- Logo Image Only -->
                 <img src="https://i.postimg.cc/Ls36xpPb/IMG-20260414-173347.png" class="h-10 w-auto" alt="AbabilMail Logo">
             </div>
             <nav class="flex-1 px-4 py-8 space-y-2 overflow-y-auto">
-                <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Menu Utama</p>
-                <button id="nav-desktop-dashboard" onclick="switchTab('dashboard')" class="nav-btn w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-bold text-[#ea6e00] bg-orange-50 transition-all">
+                <p class="px-4 text-[10px] font-medium text-[#5F5F66] mb-2">Menu Utama</p>
+                <button id="nav-desktop-dashboard" onclick="switchTab('dashboard')" class="nav-btn w-full flex items-center gap-3 px-5 h-[56px] rounded-full text-sm font-medium bg-black text-white transition-all">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
                     Beranda
                 </button>
-                <button id="nav-desktop-users" onclick="switchTab('users')" class="nav-btn w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-bold text-slate-500 hover:bg-slate-50 transition-all">
+                <button id="nav-desktop-users" onclick="switchTab('users')" class="nav-btn w-full flex items-center gap-3 px-5 h-[56px] rounded-full text-sm font-medium text-[#5F5F66] hover:bg-[#F8F8F9] transition-all">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
                     Database User
                 </button>
-                <button id="nav-desktop-add" onclick="switchTab('add')" class="nav-btn w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-bold text-slate-500 hover:bg-slate-50 transition-all">
+                <button id="nav-desktop-add" onclick="switchTab('add')" class="nav-btn w-full flex items-center gap-3 px-5 h-[56px] rounded-full text-sm font-medium text-[#5F5F66] hover:bg-[#F8F8F9] transition-all">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path></svg>
                     Tambah User
                 </button>
             </nav>
-            <div class="p-5 border-t border-slate-100 shrink-0 bg-slate-50/50">
+            <div class="p-5 border-t border-[#E9E8EA] shrink-0 bg-[#F8F8F9]">
                 <div class="flex items-center gap-3 mb-4 px-2">
-                    <div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-slate-600 font-bold shrink-0">A</div>
+                    <div class="w-8 h-8 rounded-full bg-[#F3F3F4] flex items-center justify-center text-[#5F5F66] font-medium shrink-0">A</div>
                     <div class="overflow-hidden">
-                        <p class="text-xs font-extrabold text-slate-900 truncate">Administrator</p>
-                        <p id="adminEmailDisplay" class="text-[10px] text-slate-500 font-medium truncate"></p>
+                        <p class="text-xs font-semibold text-black truncate">Administrator</p>
+                        <p id="adminEmailDisplay" class="text-[10px] text-[#5F5F66] font-medium truncate"></p>
                     </div>
                 </div>
-                <button onclick="logout()" class="w-full flex justify-center items-center gap-2 px-4 py-3 text-sm font-bold text-orange-600 bg-white border border-orange-100 rounded-xl hover:bg-orange-50 transition-all shadow-sm">
+                <button onclick="logout()" class="w-full flex justify-center items-center gap-2 h-[56px] px-6 text-sm font-medium text-black bg-white border border-[#DCDBDD] rounded-full hover:bg-[#F8F8F9] transition-all">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
                     Keluar
                 </button>
@@ -71,12 +76,12 @@
 
         <!-- MAIN CONTENT AREA -->
         <div class="flex-1 flex flex-col h-screen overflow-hidden relative">
-            <header class="md:hidden h-16 bg-white border-b border-slate-200 flex items-center justify-between px-5 shrink-0 z-30 shadow-sm">
+            <header class="md:hidden h-16 bg-white border-b border-[#E9E8EA] flex items-center justify-between px-5 shrink-0 z-30">
                 <div class="flex items-center gap-2.5">
                     <!-- Logo Image Only for Mobile Header -->
                     <img src="https://i.postimg.cc/Ls36xpPb/IMG-20260414-173347.png" class="h-8 w-auto" alt="Logo">
                 </div>
-                <button onclick="logout()" class="text-slate-400 hover:text-orange-600 p-2 transition-colors">
+                <button onclick="logout()" class="text-[#5F5F66] hover:text-black p-2 transition-colors">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
                 </button>
             </header>
@@ -86,28 +91,28 @@
                 <div id="view-dashboard" class="tab-content animate-fade-in h-full flex flex-col">
                     <div class="mb-6 shrink-0 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                         <div>
-                            <h2 class="text-2xl font-extrabold text-slate-900">Inspeksi Inbox</h2>
-                            <p class="text-sm text-slate-500 font-medium mt-1">Pantau dan baca email masuk dari pengguna secara langsung.</p>
+                            <h2 class="text-2xl font-semibold text-black">Inspeksi Inbox</h2>
+                            <p class="text-sm text-[#5F5F66] font-medium mt-1">Pantau dan baca email masuk dari pengguna secara langsung.</p>
                         </div>
                     </div>
-                    <div class="bg-white rounded-[2rem] shadow-sm border border-slate-100 flex flex-col flex-1 overflow-hidden min-h-[500px]">
-                        <div class="p-5 sm:p-7 border-b border-slate-100 bg-white shrink-0">
-                            <label class="block text-sm font-bold text-slate-700 mb-3 ml-1">Cari Akun Pengguna</label>
+                    <div class="bg-white rounded-[28px] border border-[#E9E8EA] flex flex-col flex-1 overflow-hidden min-h-[500px]">
+                        <div class="p-8 border-b border-[#E9E8EA] bg-white shrink-0">
+                            <label class="block text-sm font-medium text-black mb-3 ml-1">Cari Akun Pengguna</label>
                             <div class="flex flex-col sm:flex-row gap-3">
-                                <div class="relative flex-1 flex shadow-sm rounded-2xl group focus-within:ring-4 focus-within:ring-orange-500/20 transition-all">
+                                <div class="relative flex-1 flex rounded-full group focus-within:ring-4 focus-within:ring-[#2563EB]/20 transition-all">
                                     <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                                        <svg class="w-5 h-5 text-slate-400 group-focus-within:text-orange-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                                        <svg class="w-5 h-5 text-[#5F5F66] group-focus-within:text-[#2563EB] transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                                     </div>
-                                    <input id="inspectEmailPrefix" type="text" class="w-full rounded-l-2xl border border-r-0 border-slate-200 pl-11 py-3.5 text-sm font-bold text-slate-900 focus:border-[#ea6e00] outline-none transition-all" placeholder="Ketik nama user..." autocomplete="off" />
-                                    <div class="bg-slate-50 border border-l-0 border-slate-200 rounded-r-2xl px-5 flex items-center text-sm font-extrabold text-slate-400 shrink-0">@warungmezur.web.id</div>
+                                    <input id="inspectEmailPrefix" type="text" class="w-full rounded-l-full border border-r-0 border-[#E9E8EA] pl-11 h-[56px] text-sm font-medium text-black focus:border-[#2563EB] outline-none transition-all" placeholder="Ketik nama user..." autocomplete="off" />
+                                    <div class="bg-[#F8F8F9] border border-l-0 border-[#E9E8EA] rounded-r-full px-5 flex items-center text-sm font-medium text-[#5F5F66] shrink-0">@warungmezur.web.id</div>
                                 </div>
                             </div>
                         </div>
-                        <div class="flex-1 bg-slate-50/50 p-5 sm:p-7 overflow-y-auto custom-scrollbar">
+                        <div class="flex-1 bg-[#F8F8F9] p-8 overflow-y-auto custom-scrollbar">
                             <div id="inspectList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 content-start">
-                                <div class="col-span-full h-full flex flex-col items-center justify-center text-slate-400 py-16">
+                                <div class="col-span-full h-full flex flex-col items-center justify-center text-[#5F5F66] py-16">
                                     <svg class="w-16 h-16 mb-4 opacity-20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 4H6a2 2 0 00-2 2v12a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-2m-4-1v8m0 0l3-3m-3 3L9 8m-5 5h2.586a1 1 0 01.707.293l2.414 2.414a1 1 0 00.707.293h3.172a1 1 0 00.707-.293l2.414-2.414a1 1 0 01.707-.293H20"></path></svg>
-                                    <span class="text-sm font-bold text-slate-500">Mulai ketik nama user di atas untuk memuat pesan.</span>
+                                    <span class="text-sm font-medium text-[#5F5F66]">Mulai ketik nama user di atas untuk memuat pesan.</span>
                                 </div>
                             </div>
                         </div>
@@ -118,26 +123,26 @@
                 <div id="view-users" class="tab-content hidden animate-fade-in">
                     <div class="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                         <div>
-                            <h2 class="text-2xl font-extrabold text-slate-900">Database User</h2>
-                            <p class="text-sm text-slate-500 font-medium mt-1">Kelola semua pengguna terdaftar di AbabilMail.</p>
+                            <h2 class="text-2xl font-semibold text-black">Database User</h2>
+                            <p class="text-sm text-[#5F5F66] font-medium mt-1">Kelola semua pengguna terdaftar di AbabilMail.</p>
                         </div>
-                        <button onclick="loadUsers()" class="flex items-center justify-center gap-2 text-orange-600 font-bold text-sm bg-orange-50 hover:bg-orange-100 px-5 py-2.5 rounded-xl transition-all shadow-sm">
+                        <button onclick="loadUsers()" class="flex items-center justify-center gap-2 text-black font-medium text-sm bg-white border border-[#DCDBDD] hover:bg-[#F8F8F9] h-[56px] px-6 rounded-full transition-all">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
                             Refresh Data
                         </button>
                     </div>
-                    <div class="bg-white rounded-[2rem] shadow-sm border border-slate-100 overflow-hidden">
+                    <div class="bg-white rounded-[28px] border border-[#E9E8EA] overflow-hidden">
                         <div class="overflow-x-auto custom-scrollbar">
                             <table class="w-full text-left whitespace-nowrap min-w-[700px]">
                                 <thead>
-                                    <tr class="text-xs uppercase tracking-wider text-slate-400 bg-slate-50/80 border-b border-slate-100">
-                                        <th class="px-6 py-5 font-extrabold">Akun Email</th>
-                                        <th class="px-6 py-5 font-extrabold">Role</th>
-                                        <th class="px-6 py-5 font-extrabold">Status</th>
-                                        <th class="px-6 py-5 font-extrabold text-right">Tindakan</th>
+                                    <tr class="text-xs text-[#5F5F66] bg-[#F8F8F9] border-b border-[#E9E8EA]">
+                                        <th class="px-6 py-5 font-semibold">Akun Email</th>
+                                        <th class="px-6 py-5 font-semibold">Role</th>
+                                        <th class="px-6 py-5 font-semibold">Status</th>
+                                        <th class="px-6 py-5 font-semibold text-right">Tindakan</th>
                                     </tr>
                                 </thead>
-                                <tbody id="userTable" class="divide-y divide-slate-50 text-sm font-medium"></tbody>
+                                <tbody id="userTable" class="divide-y divide-[#E9E8EA] text-sm font-medium"></tbody>
                             </table>
                         </div>
                     </div>
@@ -146,57 +151,57 @@
                 <!-- TAB: TAMBAH USER -->
                 <div id="view-add" class="tab-content hidden animate-fade-in">
                     <div class="mb-6">
-                        <h2 class="text-2xl font-extrabold text-slate-900">Tambah User Baru</h2>
-                        <p class="text-sm text-slate-500 font-medium mt-1">Buat kredensial akses untuk pengguna atau admin baru.</p>
+                        <h2 class="text-2xl font-semibold text-black">Tambah User Baru</h2>
+                        <p class="text-sm text-[#5F5F66] font-medium mt-1">Buat kredensial akses untuk pengguna atau admin baru.</p>
                     </div>
-                    <div class="bg-white rounded-[2rem] p-6 sm:p-10 shadow-sm border border-slate-100 max-w-2xl mx-auto mt-4 sm:mt-10">
-                        <div class="w-16 h-16 bg-orange-50 text-[#ea6e00] rounded-2xl flex items-center justify-center mb-8 shadow-inner">
+                    <div class="bg-white rounded-[28px] p-8 border border-[#E9E8EA] max-w-2xl mx-auto mt-4 sm:mt-10">
+                        <div class="w-16 h-16 bg-[#F3F3F4] text-black rounded-full flex items-center justify-center mb-8">
                             <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path></svg>
                         </div>
                         <div class="space-y-6">
                             <!-- Input Username -->
                             <div>
                                 <div class="flex justify-between items-center mb-2 ml-1">
-                                    <label class="block text-sm font-bold text-slate-700">Nama Pengguna Baru</label>
-                                    <button onclick="generateRandomPrefix()" class="text-[10px] font-bold text-[#ea6e00] hover:text-orange-700 uppercase tracking-tight flex items-center gap-1 transition-colors">
+                                    <label class="block text-sm font-medium text-black">Nama Pengguna Baru</label>
+                                    <button onclick="generateRandomPrefix()" class="text-xs font-medium text-[#2563EB] hover:text-black flex items-center gap-1 transition-colors">
                                         <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
                                         Acak Nama
                                     </button>
                                 </div>
-                                <div class="flex shadow-sm rounded-2xl group focus-within:ring-4 focus-within:ring-orange-500/20 transition-all">
-                                    <input id="newEmailPrefix" type="text" class="w-full rounded-l-2xl border border-r-0 border-slate-200 px-5 py-4 text-sm font-bold text-slate-900 focus:border-[#ea6e00] outline-none transition-all bg-slate-50/50 focus:bg-white" placeholder="namauser" autocomplete="off" />
-                                    <div class="bg-slate-100 border border-l-0 border-slate-200 rounded-r-2xl px-5 flex items-center text-sm font-extrabold text-slate-400 shrink-0">@warungmezur.web.id</div>
+                                <div class="flex rounded-full group focus-within:ring-4 focus-within:ring-[#2563EB]/20 transition-all">
+                                    <input id="newEmailPrefix" type="text" class="w-full rounded-l-full border border-r-0 border-[#E9E8EA] px-5 h-[56px] text-sm font-medium text-black focus:border-[#2563EB] outline-none transition-all bg-white" placeholder="namauser" autocomplete="off" />
+                                    <div class="bg-[#F3F3F4] border border-l-0 border-[#E9E8EA] rounded-r-full px-5 flex items-center text-sm font-medium text-[#5F5F66] shrink-0">@warungmezur.web.id</div>
                                 </div>
                             </div>
                             <!-- Input Password -->
                             <div>
                                 <div class="flex justify-between items-center mb-2 ml-1">
-                                    <label class="block text-sm font-bold text-slate-700">Kata Sandi</label>
-                                    <button onclick="generateRandomPassword()" class="text-[10px] font-bold text-[#ea6e00] hover:text-orange-700 uppercase tracking-tight flex items-center gap-1 transition-colors">
+                                    <label class="block text-sm font-medium text-black">Kata Sandi</label>
+                                    <button onclick="generateRandomPassword()" class="text-xs font-medium text-[#2563EB] hover:text-black flex items-center gap-1 transition-colors">
                                         <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
                                         Acak Sandi
                                     </button>
                                 </div>
                                 <div class="relative">
-                                    <input id="newPassword" type="password" class="w-full rounded-2xl border border-slate-200 px-5 py-4 pr-12 text-sm font-medium focus:ring-4 focus:ring-orange-500/20 focus:border-[#ea6e00] outline-none transition-all bg-slate-50/50 focus:bg-white" placeholder="Buat kata sandi aman" />
-                                    <button type="button" onclick="togglePasswordVisibility()" class="absolute inset-y-0 right-0 pr-5 flex items-center text-slate-400 hover:text-[#ea6e00] transition-colors focus:outline-none">
+                                    <input id="newPassword" type="password" class="w-full rounded-full border border-[#E9E8EA] px-5 h-[56px] pr-12 text-sm font-normal focus:ring-4 focus:ring-[#2563EB]/20 focus:border-[#2563EB] outline-none transition-all bg-white" placeholder="Buat kata sandi aman" />
+                                    <button type="button" onclick="togglePasswordVisibility()" class="absolute inset-y-0 right-0 pr-5 flex items-center text-[#5F5F66] hover:text-black transition-colors focus:outline-none">
                                         <svg id="eyeIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
                                     </button>
                                 </div>
                             </div>
 
                             <div>
-                                <label class="block text-sm font-bold text-slate-700 mb-2 ml-1">Hak Akses (Role)</label>
-                                <select id="newRole" class="w-full rounded-2xl border border-slate-200 px-5 py-4 text-sm font-bold text-slate-700 focus:ring-4 focus:ring-orange-500/20 focus:border-[#ea6e00] outline-none transition-all bg-slate-50/50 focus:bg-white appearance-none cursor-pointer">
+                                <label class="block text-sm font-medium text-black mb-2 ml-1">Hak Akses (Role)</label>
+                                <select id="newRole" class="w-full rounded-full border border-[#E9E8EA] px-5 h-[56px] text-sm font-medium text-black focus:ring-4 focus:ring-[#2563EB]/20 focus:border-[#2563EB] outline-none transition-all bg-white appearance-none cursor-pointer">
                                     <option value="user">User Biasa</option>
                                     <option value="admin">Administrator</option>
                                 </select>
                             </div>
 
                             <div class="pt-4">
-                                <button onclick="createUser()" class="w-full bg-[#ea6e00] text-white py-4 rounded-2xl font-bold text-base hover:bg-orange-700 transition-all shadow-xl shadow-orange-200">Simpan Akun Baru</button>
+                                <button onclick="createUser()" class="w-full bg-black text-white h-[56px] px-6 rounded-full font-medium text-base hover:bg-[#1a1a1a] transition-all flex items-center justify-center">Simpan Akun Baru</button>
                             </div>
-                            <div id="adminMsg" class="text-sm text-center font-bold py-2 text-slate-500 min-h-[24px]"></div>
+                            <div id="adminMsg" class="text-sm text-center font-medium py-2 text-[#5F5F66] min-h-[24px]"></div>
                         </div>
                     </div>
                 </div>
@@ -204,19 +209,19 @@
         </div>
 
         <!-- BOTTOM NAVIGATION (MOBILE) -->
-        <nav class="md:hidden fixed bottom-0 w-full bg-white border-t border-slate-100 z-40 pb-safe shadow-[0_-4px_20px_-10px_rgba(0,0,0,0.1)] rounded-t-[1.5rem]">
+        <nav class="md:hidden fixed bottom-0 w-full bg-white border-t border-[#E9E8EA] z-40 pb-safe rounded-t-[28px]">
             <div class="flex justify-around items-center h-20 px-2">
-                <button id="nav-mob-dashboard" onclick="switchTab('dashboard')" class="nav-btn-mob flex flex-col items-center justify-center w-full h-full text-[#ea6e00] transition-colors">
+                <button id="nav-mob-dashboard" onclick="switchTab('dashboard')" class="nav-btn-mob flex flex-col items-center justify-center w-full h-full text-black transition-colors">
                     <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
-                    <span class="text-[11px] font-extrabold">Awal</span>
+                    <span class="text-xs font-medium">Awal</span>
                 </button>
-                <button id="nav-mob-users" onclick="switchTab('users')" class="nav-btn-mob flex flex-col items-center justify-center w-full h-full text-slate-400 hover:text-slate-600 transition-colors">
+                <button id="nav-mob-users" onclick="switchTab('users')" class="nav-btn-mob flex flex-col items-center justify-center w-full h-full text-[#5F5F66] hover:text-[#5F5F66] transition-colors">
                     <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
-                    <span class="text-[11px] font-extrabold">User</span>
+                    <span class="text-xs font-medium">User</span>
                 </button>
-                <button id="nav-mob-add" onclick="switchTab('add')" class="nav-btn-mob flex flex-col items-center justify-center w-full h-full text-slate-400 hover:text-slate-600 transition-colors">
+                <button id="nav-mob-add" onclick="switchTab('add')" class="nav-btn-mob flex flex-col items-center justify-center w-full h-full text-[#5F5F66] hover:text-[#5F5F66] transition-colors">
                     <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path></svg>
-                    <span class="text-[11px] font-extrabold">Tambah</span>
+                    <span class="text-xs font-medium">Tambah</span>
                 </button>
             </div>
         </nav>
@@ -224,65 +229,65 @@
 
     <!-- UNIVERSAL MESSAGE MODAL -->
     <div id="messageModal" class="fixed inset-0 z-[60] hidden flex-col justify-end sm:justify-center items-center">
-        <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm transition-opacity" onclick="closeMessageModal()"></div>
-        <div class="relative w-full max-w-4xl bg-slate-50 sm:rounded-[2rem] rounded-t-[2rem] shadow-2xl overflow-hidden flex flex-col max-h-[92vh] sm:max-h-[85vh] modal-animate sm:m-4 border border-white">
-            <div class="px-5 sm:px-8 py-5 sm:py-6 border-b border-slate-200/60 flex justify-between items-center bg-white sticky top-0 z-10">
-                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 truncate pr-4" id="modalSubject">Memuat detail...</h3>
-                <button onclick="closeMessageModal()" class="text-slate-400 hover:text-slate-700 bg-slate-100 hover:bg-slate-200 p-2.5 rounded-full transition-colors flex-shrink-0">
+        <div class="absolute inset-0 bg-black/40 transition-opacity" onclick="closeMessageModal()"></div>
+        <div class="relative w-full max-w-4xl bg-[#F8F8F9] sm:rounded-[28px] rounded-t-[28px] overflow-hidden flex flex-col max-h-[92vh] sm:max-h-[85vh] modal-animate sm:m-4 border border-white">
+            <div class="px-5 sm:px-8 py-5 sm:py-6 border-b border-[#E9E8EA] flex justify-between items-center bg-white sticky top-0 z-10">
+                <h3 class="text-lg sm:text-xl font-semibold text-black truncate pr-4" id="modalSubject">Memuat detail...</h3>
+                <button onclick="closeMessageModal()" class="text-[#5F5F66] hover:text-black bg-[#F3F3F4] hover:bg-[#F3F3F4] p-2.5 rounded-full transition-colors flex-shrink-0">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                 </button>
             </div>
-            <div class="overflow-y-auto custom-scrollbar flex-1 bg-slate-50">
+            <div class="overflow-y-auto custom-scrollbar flex-1 bg-[#F8F8F9]">
                 <div class="p-5 sm:p-8 max-w-4xl mx-auto">
-                    <div id="modalMeta" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 text-sm text-slate-500 bg-white p-4 sm:p-5 rounded-2xl border border-slate-100 shadow-sm"></div>
+                    <div id="modalMeta" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 text-sm text-[#5F5F66] bg-white p-4 sm:p-5 rounded-[28px] border border-[#E9E8EA]"></div>
                     <div id="modalControls" class="mb-4 flex justify-end hidden">
-                        <div class="bg-slate-200 p-1.5 rounded-[14px] flex inline-flex text-xs font-bold">
-                            <button id="btnViewHtml" class="px-4 py-2 rounded-xl bg-white text-orange-600 shadow-sm transition-all" onclick="toggleViewMode('html')">Tampilan Asli</button>
-                            <button id="btnViewRaw" class="px-4 py-2 rounded-xl text-slate-500 hover:text-slate-700 transition-all" onclick="toggleViewMode('raw')">Data Mentah</button>
+                        <div class="bg-[#F3F3F4] border border-[#E9E8EA] p-1 rounded-full flex inline-flex text-xs font-medium">
+                            <button id="btnViewHtml" class="px-4 py-2 rounded-full bg-black text-white transition-all" onclick="toggleViewMode('html')">Tampilan Asli</button>
+                            <button id="btnViewRaw" class="px-4 py-2 rounded-full text-[#5F5F66] hover:text-black transition-all" onclick="toggleViewMode('raw')">Data Mentah</button>
                         </div>
                     </div>
-                    <div id="modalBodyContainer" class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden min-h-[300px] flex flex-col"></div>
+                    <div id="modalBodyContainer" class="bg-white rounded-[28px] border border-[#E9E8EA] overflow-hidden min-h-[300px] flex flex-col"></div>
                 </div>
             </div>
-            <div class="bg-white px-5 sm:px-8 py-5 border-t border-slate-200/60 flex justify-end gap-3 sticky bottom-0">
-                <button type="button" onclick="closeMessageModal()" class="px-5 py-3 bg-slate-100 text-slate-700 rounded-xl font-bold hover:bg-slate-200 transition-colors text-sm">Tutup Dialog</button>
-                <button type="button" id="modalDeleteBtn" class="px-5 py-3 bg-orange-50 text-orange-600 rounded-xl font-bold hover:bg-orange-100 transition-colors text-sm">Hapus Pesan</button>
+            <div class="bg-white px-5 sm:px-8 py-5 border-t border-[#E9E8EA] flex justify-end gap-3 sticky bottom-0">
+                <button type="button" onclick="closeMessageModal()" class="h-[56px] px-6 bg-white border border-[#DCDBDD] text-black rounded-full font-medium hover:bg-[#F8F8F9] transition-colors text-sm flex items-center justify-center">Tutup Dialog</button>
+                <button type="button" id="modalDeleteBtn" class="h-[56px] px-6 bg-white border border-[#E9E8EA] text-[#D92D20] rounded-full font-medium hover:bg-[#F8F8F9] transition-colors text-sm flex items-center justify-center">Hapus Pesan</button>
             </div>
         </div>
     </div>
 
     <!-- CONFIRM DIALOG (pengganti confirm() bawaan browser) -->
     <div id="confirmDialog" class="fixed inset-0 z-[80] hidden items-center justify-center p-4">
-        <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onclick="closeConfirmDialog(false)"></div>
-        <div class="relative w-full max-w-sm bg-white rounded-[1.5rem] shadow-2xl p-6 modal-animate">
-            <h3 id="confirmTitle" class="text-base font-extrabold text-slate-900 mb-2">Konfirmasi</h3>
-            <p id="confirmMessage" class="text-sm font-medium text-slate-500 leading-relaxed mb-6"></p>
+        <div class="absolute inset-0 bg-black/40" onclick="closeConfirmDialog(false)"></div>
+        <div class="relative w-full max-w-sm bg-white rounded-[28px] p-6 modal-animate">
+            <h3 id="confirmTitle" class="text-base font-semibold text-black mb-2">Konfirmasi</h3>
+            <p id="confirmMessage" class="text-sm font-medium text-[#5F5F66] leading-relaxed mb-6"></p>
             <div class="flex justify-end gap-3">
-                <button type="button" onclick="closeConfirmDialog(false)" class="px-5 py-3 bg-slate-100 text-slate-700 rounded-xl font-bold hover:bg-slate-200 transition-colors text-sm">Batal</button>
-                <button type="button" id="confirmOkBtn" onclick="closeConfirmDialog(true)" class="px-5 py-3 bg-rose-600 text-white rounded-xl font-bold hover:bg-rose-700 transition-colors text-sm">Ya, Lanjutkan</button>
+                <button type="button" onclick="closeConfirmDialog(false)" class="h-[56px] px-6 bg-white border border-[#DCDBDD] text-black rounded-full font-medium hover:bg-[#F8F8F9] transition-colors text-sm flex items-center justify-center">Batal</button>
+                <button type="button" id="confirmOkBtn" onclick="closeConfirmDialog(true)" class="h-[56px] px-6 bg-[#D92D20] text-white rounded-full font-medium hover:bg-black transition-colors text-sm flex items-center justify-center">Ya, Lanjutkan</button>
             </div>
         </div>
     </div>
 
     <!-- PROMPT DIALOG (pengganti prompt() bawaan browser, untuk reset password) -->
     <div id="promptDialog" class="fixed inset-0 z-[80] hidden items-center justify-center p-4">
-        <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onclick="closePromptDialog(null)"></div>
-        <div class="relative w-full max-w-sm bg-white rounded-[1.5rem] shadow-2xl p-6 modal-animate">
-            <h3 id="promptTitle" class="text-base font-extrabold text-slate-900 mb-2">Reset Password</h3>
-            <p id="promptMessage" class="text-sm font-medium text-slate-500 leading-relaxed mb-4"></p>
-            <input id="promptInput" type="text" class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm font-bold text-slate-900 focus:ring-4 focus:ring-orange-500/20 focus:border-[#ea6e00] outline-none transition-all mb-6" placeholder="Kata sandi baru" autocomplete="off" />
+        <div class="absolute inset-0 bg-black/40" onclick="closePromptDialog(null)"></div>
+        <div class="relative w-full max-w-sm bg-white rounded-[28px] p-6 modal-animate">
+            <h3 id="promptTitle" class="text-base font-semibold text-black mb-2">Reset Password</h3>
+            <p id="promptMessage" class="text-sm font-medium text-[#5F5F66] leading-relaxed mb-4"></p>
+            <input id="promptInput" type="text" class="w-full rounded-full border border-[#E9E8EA] px-5 h-[56px] text-sm font-medium text-black focus:ring-4 focus:ring-[#2563EB]/20 focus:border-[#2563EB] outline-none transition-all mb-6" placeholder="Kata sandi baru" autocomplete="off" />
             <div class="flex justify-end gap-3">
-                <button type="button" onclick="closePromptDialog(null)" class="px-5 py-3 bg-slate-100 text-slate-700 rounded-xl font-bold hover:bg-slate-200 transition-colors text-sm">Batal</button>
-                <button type="button" onclick="submitPromptDialog()" class="px-5 py-3 bg-[#ea6e00] text-white rounded-xl font-bold hover:bg-orange-700 transition-colors text-sm">Simpan</button>
+                <button type="button" onclick="closePromptDialog(null)" class="h-[56px] px-6 bg-white border border-[#DCDBDD] text-black rounded-full font-medium hover:bg-[#F8F8F9] transition-colors text-sm flex items-center justify-center">Batal</button>
+                <button type="button" onclick="submitPromptDialog()" class="h-[56px] px-6 bg-black text-white rounded-full font-medium hover:bg-[#1a1a1a] transition-colors text-sm flex items-center justify-center">Simpan</button>
             </div>
         </div>
     </div>
 
     <!-- UI Loading Overlay -->
-    <div id="loadingOverlay" class="fixed inset-0 bg-slate-900/30 backdrop-blur-[2px] z-[100] flex items-center justify-center hidden transition-opacity">
-        <div class="bg-white p-8 rounded-[2rem] shadow-2xl flex flex-col items-center animate-fade-in">
-            <div class="animate-spin rounded-full h-12 w-12 border-[4px] border-orange-100 border-t-orange-600 mb-4"></div>
-            <p class="text-sm font-extrabold text-slate-700">Mohon tunggu...</p>
+    <div id="loadingOverlay" class="fixed inset-0 bg-black/30 z-[100] flex items-center justify-center hidden transition-opacity">
+        <div class="bg-white p-8 rounded-[28px] border border-[#E9E8EA] flex flex-col items-center animate-fade-in">
+            <div class="animate-spin rounded-full h-12 w-12 border-[4px] border-[#E9E8EA] border-t-black mb-4"></div>
+            <p class="text-sm font-semibold text-black">Mohon tunggu...</p>
         </div>
     </div>
 
@@ -335,7 +340,7 @@
             if (!toast) {
                 toast = document.createElement('div');
                 toast.id = 'toastNotice';
-                toast.className = 'fixed bottom-24 left-1/2 -translate-x-1/2 bg-slate-800 text-white px-6 py-3 rounded-2xl text-sm font-bold shadow-2xl z-[200] transition-all opacity-0 pointer-events-none transform translate-y-4';
+                toast.className = 'fixed bottom-24 left-1/2 -translate-x-1/2 bg-black text-white px-6 py-3 rounded-full text-sm font-medium z-[200] transition-all opacity-0 pointer-events-none transform translate-y-4';
                 document.body.appendChild(toast);
             }
             toast.textContent = msg;
@@ -425,23 +430,23 @@
             if(targetTab) targetTab.classList.remove('hidden');
 
             document.querySelectorAll('.nav-btn').forEach(btn => {
-                btn.classList.remove('text-[#ea6e00]', 'bg-orange-50');
-                btn.classList.add('text-slate-500', 'hover:bg-slate-50');
+                btn.classList.remove('bg-black', 'text-white');
+                btn.classList.add('text-[#5F5F66]', 'hover:bg-[#F8F8F9]');
             });
             const deskBtn = document.getElementById('nav-desktop-' + tabId);
             if(deskBtn) {
-                deskBtn.classList.remove('text-slate-500', 'hover:bg-slate-50');
-                deskBtn.classList.add('text-[#ea6e00]', 'bg-orange-50');
+                deskBtn.classList.remove('text-[#5F5F66]', 'hover:bg-[#F8F8F9]');
+                deskBtn.classList.add('bg-black', 'text-white');
             }
 
             document.querySelectorAll('.nav-btn-mob').forEach(btn => {
-                btn.classList.remove('text-[#ea6e00]');
-                btn.classList.add('text-slate-400');
+                btn.classList.remove('text-black');
+                btn.classList.add('text-[#5F5F66]');
             });
             const mobBtn = document.getElementById('nav-mob-' + tabId);
             if(mobBtn) {
-                mobBtn.classList.remove('text-slate-400');
-                mobBtn.classList.add('text-[#ea6e00]');
+                mobBtn.classList.remove('text-[#5F5F66]');
+                mobBtn.classList.add('text-black');
             }
         }
 
@@ -744,10 +749,10 @@
             return '<!DOCTYPE html><html><head><meta charset="utf-8">' +
                 '<meta name="viewport" content="width=device-width, initial-scale=1">' +
                 '<style>' +
-                'body{font-family:\'Plus Jakarta Sans\',Arial,Helvetica,sans-serif;color:#1e293b;font-size:14px;line-height:1.6;margin:0;padding:16px;word-wrap:break-word;overflow-wrap:break-word;}' +
+                'body{font-family:\'Google Sans\',\'Inter\',Arial,Helvetica,sans-serif;color:#000000;font-size:14px;line-height:1.6;margin:0;padding:16px;word-wrap:break-word;overflow-wrap:break-word;}' +
                 'img{max-width:100%;height:auto;}' +
                 'table{max-width:100%;}' +
-                'a{color:#ea6e00;}' +
+                'a{color:#2563EB;}' +
                 'pre{white-space:pre-wrap;}' +
                 '</style></head><body>' + html + '</body></html>';
         }
@@ -761,8 +766,8 @@
             const btnRaw = document.getElementById('btnViewRaw');
             container.innerHTML = '';
             if (mode === 'html') {
-                btnHtml.className = "px-4 py-2 rounded-xl bg-white text-[#ea6e00] shadow-sm transition-all";
-                btnRaw.className = "px-4 py-2 rounded-xl text-slate-500 hover:text-slate-700 transition-all bg-transparent";
+                btnHtml.className = "px-4 py-2 rounded-full bg-black text-white transition-all";
+                btnRaw.className = "px-4 py-2 rounded-full text-[#5F5F66] hover:text-black transition-all bg-transparent";
                 const iframe = document.createElement('iframe');
                 iframe.className = "w-full border-0 bg-white flex-1 rounded-b-2xl";
                 iframe.style.minHeight = '400px';
@@ -782,10 +787,10 @@
                 iframe.srcdoc = wrapHtmlDocument(currentParsedEmail.content);
                 container.appendChild(iframe);
             } else {
-                btnRaw.className = "px-4 py-2 rounded-xl bg-white text-[#ea6e00] shadow-sm transition-all";
-                btnHtml.className = "px-4 py-2 rounded-xl text-slate-500 hover:text-slate-700 transition-all bg-transparent";
+                btnRaw.className = "px-4 py-2 rounded-full bg-black text-white transition-all";
+                btnHtml.className = "px-4 py-2 rounded-full text-[#5F5F66] hover:text-black transition-all bg-transparent";
                 const pre = document.createElement('pre');
-                pre.className = "whitespace-pre-wrap font-mono text-slate-700 leading-relaxed text-xs p-5 flex-1 overflow-x-auto rounded-b-2xl bg-slate-50 m-0";
+                pre.className = "whitespace-pre-wrap font-mono text-black leading-relaxed text-xs p-5 flex-1 overflow-x-auto rounded-b-2xl bg-[#F8F8F9] m-0";
                 pre.textContent = currentParsedEmail.raw;
                 container.appendChild(pre);
             }
@@ -807,9 +812,9 @@
             modal.classList.remove('hidden');
             modal.classList.add('flex');
             mSubj.textContent = "Memuat detail pesan...";
-            mMeta.innerHTML = `<div class="animate-pulse h-4 bg-slate-200 rounded-full w-40"></div>`;
+            mMeta.innerHTML = `<div class="animate-pulse h-4 bg-[#F3F3F4] rounded-full w-40"></div>`;
             mControls.classList.add('hidden');
-            mBodyContainer.innerHTML = `<div class="p-5 animate-pulse space-y-3"><div class="h-4 bg-slate-200 rounded-full w-full"></div><div class="h-4 bg-slate-200 rounded-full w-5/6"></div></div>`;
+            mBodyContainer.innerHTML = `<div class="p-5 animate-pulse space-y-3"><div class="h-4 bg-[#F3F3F4] rounded-full w-full"></div><div class="h-4 bg-[#F3F3F4] rounded-full w-5/6"></div></div>`;
             try {
                 const res = await fetch(API_BASE + "/api/admin/message/" + id, { headers: authHeaders() });
                 const data = await res.json();
@@ -820,15 +825,15 @@
 
                 mMeta.innerHTML = `
                     <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center font-bold text-sm shrink-0">
+                        <div class="w-10 h-10 rounded-full bg-[#F3F3F4] text-black flex items-center justify-center font-medium text-sm shrink-0">
                             ${(data.from_email || "?").charAt(0).toUpperCase()}
                         </div>
                         <div class="flex flex-col">
-                            <span class="font-bold text-slate-900">${escapeHtml(data.from_email)}</span>
-                            <span class="text-xs text-slate-500 font-medium">Kepada: ${escapeHtml(data.user_email || "-")}</span>
+                            <span class="font-medium text-black">${escapeHtml(data.from_email)}</span>
+                            <span class="text-xs text-[#5F5F66] font-medium">Kepada: ${escapeHtml(data.user_email || "-")}</span>
                         </div>
                     </div>
-                    <div class="flex items-center gap-2 text-xs font-bold text-slate-400 bg-slate-50 px-3 py-2 rounded-xl mt-3 sm:mt-0 shrink-0">
+                    <div class="flex items-center gap-2 text-xs font-medium text-[#5F5F66] bg-[#F8F8F9] px-3 py-2 rounded-full mt-3 sm:mt-0 shrink-0">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                         ${timeAgo(data.received_at)}
                     </div>
@@ -841,7 +846,7 @@
                     mControls.classList.add('hidden');
                     mBodyContainer.innerHTML = '';
                     const pre = document.createElement('pre');
-                    pre.className = "whitespace-pre-wrap font-sans text-slate-700 leading-relaxed text-sm p-6 overflow-x-auto m-0 bg-slate-50";
+                    pre.className = "whitespace-pre-wrap font-sans text-black leading-relaxed text-sm p-6 overflow-x-auto m-0 bg-[#F8F8F9]";
                     pre.textContent = currentParsedEmail.content;
                     mBodyContainer.appendChild(pre);
                 }
@@ -858,54 +863,54 @@
                 };
             } catch (err) {
                 mSubj.textContent = "Error";
-                mBodyContainer.innerHTML = `<div class="flex-1 flex flex-col items-center justify-center text-rose-500 py-10"><p class="font-bold">${escapeHtml(err.message)}</p></div>`;
+                mBodyContainer.innerHTML = `<div class="flex-1 flex flex-col items-center justify-center text-[#D92D20] py-10"><p class="font-medium">${escapeHtml(err.message)}</p></div>`;
                 mMeta.innerHTML = ``;
             }
         }
 
         async function loadUsers() {
             const userTable = document.getElementById("userTable");
-            userTable.innerHTML = '<tr><td colspan="4" class="px-6 py-10 text-center text-slate-400 font-bold animate-pulse">Menarik data dari server...</td></tr>';
+            userTable.innerHTML = '<tr><td colspan="4" class="px-6 py-10 text-center text-[#5F5F66] font-medium animate-pulse">Menarik data dari server...</td></tr>';
             try {
                 const res = await fetch(API_BASE + "/api/admin/users", { headers: authHeaders() });
                 const data = await res.json();
                 if (!res.ok) throw new Error(data.error);
                 const users = data.users || [];
                 if (!users.length) {
-                    userTable.innerHTML = '<tr><td colspan="4" class="px-6 py-10 text-center text-slate-400 font-medium">Tidak ada pengguna ditemukan.</td></tr>';
+                    userTable.innerHTML = '<tr><td colspan="4" class="px-6 py-10 text-center text-[#5F5F66] font-medium">Tidak ada pengguna ditemukan.</td></tr>';
                     return;
                 }
                 userTable.innerHTML = users.map(u => {
-                    const statusColor = u.status === "active" ? "bg-emerald-50 text-emerald-600 border-emerald-100" : "bg-slate-100 text-slate-500 border-slate-200";
+                    const statusColor = u.status === "active" ? "bg-black text-white border-black" : "bg-[#F3F3F4] text-[#5F5F66] border-[#E9E8EA]";
                     const toggleTarget = u.status === "active" ? "inactive" : "active";
-                    const roleColor = u.role === "admin" ? "bg-orange-50 text-[#ea6e00]" : "bg-slate-100 text-slate-600";
+                    const roleColor = u.role === "admin" ? "bg-black text-white" : "bg-[#F3F3F4] text-[#5F5F66]";
                     return `
-                        <tr class="hover:bg-slate-50 transition-colors group">
-                            <td class="px-6 py-4 font-bold text-slate-900 truncate max-w-[150px] sm:max-w-none">${escapeHtml(u.email)}</td>
-                            <td class="px-6 py-4"><span class="px-3 py-1.5 ${roleColor} rounded-lg text-[10px] font-extrabold uppercase tracking-wider">${escapeHtml(u.role)}</span></td>
-                            <td class="px-6 py-4"><span class="px-3 py-1.5 rounded-lg text-[10px] font-extrabold uppercase border ${statusColor}">${escapeHtml(u.status)}</span></td>
+                        <tr class="hover:bg-[#F8F8F9] transition-colors group">
+                            <td class="px-6 py-4 font-medium text-black truncate max-w-[150px] sm:max-w-none">${escapeHtml(u.email)}</td>
+                            <td class="px-6 py-4"><span class="px-3 py-1.5 ${roleColor} rounded-full text-xs font-medium">${escapeHtml(u.role)}</span></td>
+                            <td class="px-6 py-4"><span class="px-3 py-1.5 rounded-full text-xs font-medium border ${statusColor}">${escapeHtml(u.status)}</span></td>
                             <td class="px-6 py-4 text-right">
                                 <div class="flex items-center justify-end gap-2">
-                                    <button onclick="copyToClipboard('${escapeHtml(u.email)}')" class="p-2 bg-white border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-600 rounded-xl transition-all shadow-sm" title="Salin Email">
+                                    <button onclick="copyToClipboard('${escapeHtml(u.email)}')" class="p-2 bg-white border border-[#E9E8EA] hover:border-[#DCDBDD] hover:bg-[#F8F8F9] text-[#5F5F66] rounded-full transition-all" title="Salin Email">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
                                     </button>
-                                    <button onclick="prefillInspect('${escapeHtml(u.email)}')" class="p-2 bg-white border border-slate-200 hover:border-orange-300 hover:bg-orange-50 text-[#ea6e00] rounded-xl transition-all shadow-sm" title="Inspeksi Inbox">
+                                    <button onclick="prefillInspect('${escapeHtml(u.email)}')" class="p-2 bg-white border border-[#E9E8EA] hover:border-[#DCDBDD] hover:bg-[#F8F8F9] text-black rounded-full transition-all" title="Inspeksi Inbox">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
                                     </button>
-                                    <button onclick="resetPassword('${escapeHtml(u.email)}')" class="p-2 bg-white border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-600 rounded-xl transition-all shadow-sm" title="Reset Password">
+                                    <button onclick="resetPassword('${escapeHtml(u.email)}')" class="p-2 bg-white border border-[#E9E8EA] hover:border-[#DCDBDD] hover:bg-[#F8F8F9] text-[#5F5F66] rounded-full transition-all" title="Reset Password">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path></svg>
                                     </button>
-                                    <button onclick="toggleStatus('${escapeHtml(u.email)}', '${toggleTarget}')" class="p-2 bg-white border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-600 rounded-xl transition-all shadow-sm" title="Bekukan/Aktifkan">
+                                    <button onclick="toggleStatus('${escapeHtml(u.email)}', '${toggleTarget}')" class="p-2 bg-white border border-[#E9E8EA] hover:border-[#DCDBDD] hover:bg-[#F8F8F9] text-[#5F5F66] rounded-full transition-all" title="Bekukan/Aktifkan">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"></path></svg>
                                     </button>
-                                    <button onclick="deleteUser('${escapeHtml(u.email)}')" class="p-2 bg-white border border-slate-200 hover:border-rose-300 hover:bg-rose-50 text-rose-600 rounded-xl transition-all shadow-sm" title="Hapus User">
+                                    <button onclick="deleteUser('${escapeHtml(u.email)}')" class="p-2 bg-white border border-[#E9E8EA] hover:border-[#DCDBDD] hover:bg-[#F8F8F9] text-[#D92D20] rounded-full transition-all" title="Hapus User">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
                                     </button>
                                 </div>
                             </td>
                         </tr>`;
                 }).join("");
-            } catch (err) { userTable.innerHTML = '<tr><td colspan="4" class="px-6 py-10 text-center text-rose-500 font-bold">Terjadi kesalahan saat memuat data.</td></tr>'; }
+            } catch (err) { userTable.innerHTML = '<tr><td colspan="4" class="px-6 py-10 text-center text-[#D92D20] font-medium">Terjadi kesalahan saat memuat data.</td></tr>'; }
         }
 
         async function createUser() {
@@ -915,7 +920,7 @@
             const msgEl = document.getElementById("adminMsg");
             if(!emailPrefix || !password) {
                 msgEl.textContent = "Nama pengguna dan sandi wajib diisi!";
-                msgEl.className = "text-sm text-center font-bold py-2 text-rose-500";
+                msgEl.className = "text-sm text-center font-medium py-2 text-[#D92D20]";
                 return;
             }
             const email = emailPrefix + "@warungmezur.web.id";
@@ -927,13 +932,13 @@
                 const data = await res.json();
                 if (!res.ok) throw new Error(data.error);
                 msgEl.textContent = "✓ User berhasil ditambahkan";
-                msgEl.className = "text-sm text-center font-bold py-2 text-emerald-600";
+                msgEl.className = "text-sm text-center font-medium py-2 text-black";
                 document.getElementById("newEmailPrefix").value = "";
                 document.getElementById("newPassword").value = "";
                 loadUsers();
             } catch (err) {
                 msgEl.textContent = "× " + err.message;
-                msgEl.className = "text-sm text-center font-bold py-2 text-rose-600";
+                msgEl.className = "text-sm text-center font-medium py-2 text-[#D92D20]";
             } finally { setLoading(false); }
         }
 
@@ -982,7 +987,7 @@
             clearTimeout(searchTimer);
             const val = e.target.value.trim();
             if (val.length > 0) {
-                document.getElementById("inspectList").innerHTML = '<div class="col-span-full text-sm text-orange-600 font-bold animate-pulse text-center py-10">Mencari pesan...</div>';
+                document.getElementById("inspectList").innerHTML = '<div class="col-span-full text-sm text-black font-medium animate-pulse text-center py-10">Mencari pesan...</div>';
                 searchTimer = setTimeout(() => { loadUserMessages(); }, 600);
             }
         });
@@ -1004,20 +1009,20 @@
                 const data = await res.json();
                 const messages = data.messages || [];
                 if (!messages.length) {
-                    listEl.innerHTML = `<div class="col-span-full text-center py-16 text-slate-400 italic">Inbox kosong untuk ${escapeHtml(email)}.</div>`;
+                    listEl.innerHTML = `<div class="col-span-full text-center py-16 text-[#5F5F66] italic">Inbox kosong untuk ${escapeHtml(email)}.</div>`;
                     return;
                 }
 
                 listEl.innerHTML = messages.map(m => `
-                    <div class="bg-white border border-slate-200 p-4 rounded-2xl hover:border-orange-400 hover:shadow-md cursor-pointer transition-all group" onclick="openModalAndFetchData('${m.id}')">
-                        <div class="font-extrabold text-slate-900 text-sm group-hover:text-orange-600 line-clamp-1">${escapeHtml(displaySubject(m.subject))}</div>
+                    <div class="bg-white border border-[#E9E8EA] p-5 rounded-[28px] hover:border-[#DCDBDD] cursor-pointer transition-all group" onclick="openModalAndFetchData('${m.id}')">
+                        <div class="font-semibold text-black text-sm group-hover:text-black line-clamp-1">${escapeHtml(displaySubject(m.subject))}</div>
                         <div class="mt-2 flex justify-between items-center text-[10px]">
-                            <span class="text-slate-500 font-medium">${escapeHtml(m.from_email)}</span>
-                            <span class="text-slate-400 font-bold bg-slate-50 px-2 py-1 rounded-lg">${timeAgo(m.received_at)}</span>
+                            <span class="text-[#5F5F66] font-medium">${escapeHtml(m.from_email)}</span>
+                            <span class="text-[#5F5F66] font-medium bg-[#F8F8F9] px-2 py-1 rounded-full">${timeAgo(m.received_at)}</span>
                         </div>
                     </div>
                 `).join("");
-            } catch (err) { listEl.innerHTML = '<div class="col-span-full text-rose-500 text-center py-10">Error loading messages.</div>'; }
+            } catch (err) { listEl.innerHTML = '<div class="col-span-full text-[#D92D20] text-center py-10">Error loading messages.</div>'; }
         }
 
         if (auth) { loadUsers(); }
